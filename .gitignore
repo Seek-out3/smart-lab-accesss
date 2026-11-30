@@ -1,0 +1,7 @@
+# .NET build output
+bin/
+obj/
+
+#Python environment and cache 
+.venv/
+__pycache__/
