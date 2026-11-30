@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "author": "Joanna Biboum",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": -76.2, "left": -125.4, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -195.6,
+      "left": -53.8,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -159.25,
+      "left": -19.2,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -22.8,
+      "left": 186.2,
+      "rotate": 270,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -130.45,
+      "left": 115.2,
+      "rotate": 180,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -21.9,
+      "left": -216.3,
+      "rotate": 270,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 150.8,
+      "left": -35.6,
+      "rotate": 180,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "led1:A", "r1:1", "green", [ "v0" ] ],
+    [ "r2:2", "uno:7", "green", [ "v0", "h181.2" ] ],
+    [ "uno:8", "r1:2", "green", [ "v-86.4", "h0.4" ] ],
+    [ "led1:C", "uno:GND.1", "green", [ "v19.2", "h29.2", "v57.6" ] ],
+    [ "led2:A", "r2:1", "green", [ "v0" ] ],
+    [ "led2:C", "uno:GND.3", "green", [ "h7.2", "v146.4", "h-172.8" ] ],
+    [ "uno:6", "bz1:2", "green", [ "v-19.2", "h-217.1" ] ],
+    [ "bz1:1", "uno:GND.2", "green", [ "h2.4", "v113.4", "h172.8" ] ],
+    [ "servo1:PWM", "uno:5", "green", [ "h124.8", "v-297.8", "h-172.8" ] ],
+    [ "servo1:V+", "uno:5V", "red", [ "h48", "v-38.5", "h-144", "v-9.6" ] ],
+    [ "servo1:GND", "uno:GND.3", "black", [ "h19.2", "v-86.4", "h-96" ] ]
+  ],
+  "dependencies": {}
+}
