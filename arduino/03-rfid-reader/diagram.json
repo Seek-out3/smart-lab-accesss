@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "author": "Joanna Biboum",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 135, "left": 28.2, "attrs": {} },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid1",
+      "top": -105.04,
+      "left": 17.95,
+      "rotate": 270,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "rfid1:3.3V", "uno:3.3V", "green", [ "v48", "h182.4", "v220.8", "h-172.8" ] ],
+    [ "rfid1:GND", "uno:GND.1", "black", [ "v0" ] ],
+    [ "rfid1:RST", "uno:9", "#8f4814", [ "v38.4", "h38.4" ] ],
+    [ "rfid1:SDA", "uno:10", "orange", [ "v48", "h86.4" ] ],
+    [ "rfid1:MOSI", "uno:11", "blue", [ "v57.6", "h57.6" ] ],
+    [ "rfid1:MISO", "uno:12", "violet", [ "v28.8", "h38.4" ] ],
+    [ "rfid1:SCK", "uno:13", "cyan", [ "v48", "h48" ] ]
+  ],
+  "dependencies": {}
+}
