@@ -1,0 +1,31 @@
+@model LabAccess.Models.AccessLog?
+@{
+    ViewData["Title"] = "Scan a card";
+}
+
+<h2>Simulate a card scan</h2>
+
+<form asp-action="Scan" method="post" class="mb-4">
+    <div class="mb-3">
+        <label class="form-label">Card UID</label>
+        <input name="uid" class="form-control" placeholder="01 02 03 04" />
+    </div>
+    <button type="submit" class="btn btn-primary">Scan</button>
+</form>
+
+@* Show the result only after a scan *@
+@if (Model != null)
+{
+    if (Model.Granted)
+    {
+        <div class="alert alert-success">
+            <strong>ACCESS GRANTED</strong>: @Model.PersonName
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            <strong>ACCESS DENIED</strong>: @Model.Reason
+        </div>
+    }
+}

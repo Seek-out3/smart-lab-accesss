@@ -1,0 +1,20 @@
+@model List<LabAccess.Models.AccessLog>
+@{
+    ViewData["Title"] = "Access log";
+}
+
+<h2>Access log</h2>
+
+<table class="table">
+    <tr><th>Time</th><th>Card</th><th>Person</th><th>Result</th><th>Reason</th></tr>
+    @foreach (var l in Model)
+    {
+        <tr>
+            <td>@l.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")</td>
+            <td>@l.CardUid</td>
+            <td>@l.PersonName</td>
+            <td>@(l.Granted ? "Granted" : "Denied")</td>
+            <td>@l.Reason</td>
+        </tr>
+    }
+</table>
