@@ -1,0 +1,21 @@
+@model LabAccess.Models.Person
+@{
+    ViewData["Title"] = "Register a person";
+}
+
+<h2>Register a person</h2>
+
+<form asp-action="Create" method="post">
+    <!-- shows validation errors -->
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label"></label>
+        <input asp-for="FullName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="CardUid" class="form-label"></label>
+        <input asp-for="CardUid" class="form-control" placeholder="01 02 03 04" />
+    </div>
+    <button type="submit" class="btn btn-success">Save</button>
+</form>

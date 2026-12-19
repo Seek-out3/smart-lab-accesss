@@ -1,0 +1,19 @@
+@model List<LabAccess.Models.Person>
+@{
+    ViewData["Title"] = "People";  // page title
+}
+
+<h2>Registered people</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">Register a person</a>
+
+<table class="table">
+    <tr><th>Name</th><th>Card UID</th><th>Active</th></tr>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.FullName</td>
+            <td>@p.CardUid</td>
+            <td>@(p.IsActive ? "Yes" : "No")</td>
+        </tr>
+    }
+</table>
